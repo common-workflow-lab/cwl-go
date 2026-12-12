@@ -1,0 +1,4 @@
+{
+  "name": "cwl-go",
+  "image": "mcr.microsoft.com/devcontainers/go:1.23"
+}
