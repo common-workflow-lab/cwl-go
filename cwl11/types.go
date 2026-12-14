@@ -3566,6 +3566,196 @@ type StepInputExpressionRequirement struct {
 	metadata documentMetadata
 }
 
+// Secrets represents http://commonwl.org/cwltool#Secrets
+type Secrets struct {
+	// Class represents http://commonwl.org/cwltool#Secrets/class
+	//
+	// Always 'Secrets'
+	Class string
+
+	// Secrets represents http://commonwl.org/cwltool#Secrets/secrets
+	//
+	// List one or more input parameters that are sensitive (such as passwords)
+	// which will be deliberately obscured from logging.
+	Secrets []string
+
+	ExtensionFields map[string]any
+
+	metadata documentMetadata
+}
+
+// ProcessGenerator represents http://commonwl.org/cwltool#ProcessGenerator
+type ProcessGenerator struct {
+	// ID represents https://w3id.org/cwl/cwl#Identified/id
+	//
+	// The unique identifier for this object.
+	ID string
+
+	// Class represents http://commonwl.org/cwltool#ProcessGenerator/class
+	Class string
+
+	// Label represents https://w3id.org/cwl/cwl#Labeled/label
+	//
+	// A short, human-readable label of this object.
+	Label *string
+
+	// Doc represents https://w3id.org/cwl/salad#Documented/doc
+	//
+	// A documentation string for this object, or an array of strings which should be concatenated.
+	Doc any
+
+	// Inputs represents https://w3id.org/cwl/cwl#inputs
+	//
+	// Defines the input parameters of the process.  The process is ready to
+	// run when all required input parameters are associated with concrete
+	// values.  Input parameters include a schema for each parameter which is
+	// used to validate the input object.  It may also be used to build a user
+	// interface for constructing the input object.
+	//
+	// When accepting an input object, all input parameters must have a value.
+	// If an input parameter is missing from the input object, it must be
+	// assigned a value of `null` (or the value of `default` for that
+	// parameter, if provided) for the purposes of validation and evaluation
+	// of expressions.
+	Inputs []*WorkflowInputParameter
+
+	// Outputs represents https://w3id.org/cwl/cwl#outputs
+	//
+	// Defines the parameters representing the output of the process.  May be
+	// used to generate and/or validate the output object.
+	Outputs []*ExpressionToolOutputParameter
+
+	// Requirements represents https://w3id.org/cwl/cwl#requirements
+	//
+	// Declares requirements that apply to either the runtime environment or the
+	// workflow engine that must be met in order to execute this process.  If
+	// an implementation cannot satisfy all requirements, or a requirement is
+	// listed which is not recognized by the implementation, it is a fatal
+	// error and the implementation must not attempt to run the process,
+	// unless overridden at user option.
+	Requirements []any
+
+	// Hints represents https://w3id.org/cwl/cwl#hints
+	//
+	// Declares hints applying to either the runtime environment or the
+	// workflow engine that may be helpful in executing this process.  It is
+	// not an error if an implementation cannot satisfy all hints, however
+	// the implementation may report a warning.
+	Hints []any
+
+	// CwlVersion represents https://w3id.org/cwl/cwl#cwlVersion
+	//
+	// CWL document version. Always required at the document root. Not
+	// required for a Process embedded inside another Process.
+	CwlVersion *CWLVersion
+
+	// Run represents https://w3id.org/cwl/cwl#run
+	//
+	// Specifies the process to run.
+	Run any
+
+	ExtensionFields map[string]any
+
+	metadata documentMetadata
+}
+
+// MPIRequirement represents http://commonwl.org/cwltool#MPIRequirement
+//
+//	Indicates that a process requires an MPI runtime.
+type MPIRequirement struct {
+	// Class represents http://commonwl.org/cwltool#MPIRequirement/class
+	//
+	// Always 'MPIRequirement'
+	Class string
+
+	// Processes represents http://commonwl.org/cwltool#MPIRequirement/processes
+	//
+	// The number of MPI processes to start. If you give a string,
+	// this will be evaluated as a CWL Expression and it must
+	// evaluate to an integer.
+	Processes any
+
+	ExtensionFields map[string]any
+
+	metadata documentMetadata
+}
+
+// CUDARequirement represents http://commonwl.org/cwltool#CUDARequirement
+//
+//	Require support for NVIDA CUDA (GPU hardware acceleration).
+type CUDARequirement struct {
+	// Class represents http://commonwl.org/cwltool#CUDARequirement/class
+	//
+	// cwltool:CUDARequirement
+	Class string
+
+	// CudaComputeCapability represents http://commonwl.org/cwltool#CUDARequirement/cudaComputeCapability
+	//
+	// CUDA hardware capability required to run the software, in X.Y
+	// format.
+	//
+	// * If this is a single value, it defines only the minimum
+	//   compute capability.  GPUs with higher capability are also
+	//   accepted.
+	//
+	// * If it is an array value, then only select GPUs with compute
+	//   capabilities that explicitly appear in the array.
+	CudaComputeCapability any
+
+	// CudaDeviceCountMax represents http://commonwl.org/cwltool#CUDARequirement/cudaDeviceCountMax
+	//
+	// Maximum number of GPU devices to request.  If not specified,
+	// same as `cudaDeviceCountMin`.
+	CudaDeviceCountMax any
+
+	// CudaDeviceCountMin represents http://commonwl.org/cwltool#CUDARequirement/cudaDeviceCountMin
+	//
+	// Minimum number of GPU devices to request.  If not specified,
+	// same as `cudaDeviceCountMax`.  If neither are specified,
+	// default 1.
+	CudaDeviceCountMin any
+
+	// CudaVersionMin represents http://commonwl.org/cwltool#CUDARequirement/cudaVersionMin
+	//
+	// Minimum CUDA version to run the software, in X.Y format.  This
+	// corresponds to a CUDA SDK release.  When running directly on
+	// the host (not in a container) the host must have a compatible
+	// CUDA SDK (matching the exact version, or, starting with CUDA
+	// 11.3, matching major version).  When run in a container, the
+	// container image should provide the CUDA runtime, and the host
+	// driver is injected into the container.  In this case, because
+	// CUDA drivers are backwards compatible, it is possible to
+	// use an older SDK with a newer driver across major versions.
+	//
+	// See https://docs.nvidia.com/deploy/cuda-compatibility/ for
+	// details.
+	CudaVersionMin string
+
+	ExtensionFields map[string]any
+
+	metadata documentMetadata
+}
+
+// ShmSize represents http://commonwl.org/cwltool#ShmSize
+type ShmSize struct {
+	// Class represents http://commonwl.org/cwltool#ShmSize/class
+	//
+	// cwltool:ShmSize
+	Class string
+
+	// ShmSize represents http://commonwl.org/cwltool#ShmSize/shmSize
+	//
+	// Size of /dev/shm. The format is `<number><unit>`. <number> must be greater
+	// than 0. Unit is optional and can be `b` (bytes), `k` (kilobytes), `m`
+	// (megabytes), or `g` (gigabytes). If you omit the unit, the default is
+	// bytes. If you omit the size entirely, the value is `64m`."
+	ShmSize string
+
+	ExtensionFields map[string]any
+
+	metadata documentMetadata
+}
+
 // PrimitiveType represents https://w3id.org/cwl/salad#PrimitiveType
 //
 //	Names of salad data types (based on Avro schema declarations).
@@ -4307,3 +4497,19 @@ func (*ScatterFeatureRequirement) isProcessRequirement() {}
 func (*MultipleInputFeatureRequirement) isProcessRequirement() {}
 
 func (*StepInputExpressionRequirement) isProcessRequirement() {}
+
+func (*Secrets) isProcessRequirement() {}
+
+func (*ProcessGenerator) isProcess() {}
+
+func (*ProcessGenerator) isIdentified() {}
+
+func (*ProcessGenerator) isLabeled() {}
+
+func (*ProcessGenerator) isDocumented() {}
+
+func (*MPIRequirement) isProcessRequirement() {}
+
+func (*CUDARequirement) isProcessRequirement() {}
+
+func (*ShmSize) isProcessRequirement() {}

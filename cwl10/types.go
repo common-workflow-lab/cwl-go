@@ -2769,6 +2769,305 @@ type StepInputExpressionRequirement struct {
 	metadata documentMetadata
 }
 
+// LoadListingRequirement represents http://commonwl.org/cwltool#LoadListingRequirement
+type LoadListingRequirement struct {
+	// Class represents http://commonwl.org/cwltool#LoadListingRequirement/class
+	//
+	// Always 'LoadListingRequirement'
+	Class string
+
+	// LoadListing represents http://commonwl.org/cwltool#LoadListingRequirement/loadListing
+	LoadListing LoadListingEnum
+
+	ExtensionFields map[string]any
+
+	metadata documentMetadata
+}
+
+// InplaceUpdateRequirement represents http://commonwl.org/cwltool#InplaceUpdateRequirement
+type InplaceUpdateRequirement struct {
+	// Class represents http://commonwl.org/cwltool#InplaceUpdateRequirement/class
+	//
+	// Always 'InplaceUpdateRequirement'
+	Class string
+
+	// InplaceUpdate represents http://commonwl.org/cwltool#InplaceUpdateRequirement/inplaceUpdate
+	InplaceUpdate bool
+
+	ExtensionFields map[string]any
+
+	metadata documentMetadata
+}
+
+// Secrets represents http://commonwl.org/cwltool#Secrets
+type Secrets struct {
+	// Class represents http://commonwl.org/cwltool#Secrets/class
+	//
+	// Always 'Secrets'
+	Class string
+
+	// Secrets represents http://commonwl.org/cwltool#Secrets/secrets
+	//
+	// List one or more input parameters that are sensitive (such as passwords)
+	// which will be deliberately obscured from logging.
+	Secrets []string
+
+	ExtensionFields map[string]any
+
+	metadata documentMetadata
+}
+
+// TimeLimit represents http://commonwl.org/cwltool#TimeLimit
+//
+//	Set an upper limit on the execution time of a CommandLineTool or
+//	ExpressionTool.  A tool execution which exceeds the time limit may
+//	be preemptively terminated and considered failed.  May also be
+//	used by batch systems to make scheduling decisions.
+type TimeLimit struct {
+	// Class represents http://commonwl.org/cwltool#TimeLimit/class
+	//
+	// Always 'TimeLimit'
+	Class string
+
+	// Timelimit represents http://commonwl.org/cwltool#TimeLimit/timelimit
+	//
+	// The time limit, in seconds.  A time limit of zero means no
+	// time limit.  Negative time limits are an error.
+	Timelimit any
+
+	ExtensionFields map[string]any
+
+	metadata documentMetadata
+}
+
+// WorkReuse represents http://commonwl.org/cwltool#WorkReuse
+//
+//	For implementations that support reusing output from past work (on
+//	the assumption that same code and same input produce same
+//	results), control whether to enable or disable the reuse behavior
+//	for a particular tool or step (to accommodate situations where that
+//	assumption is incorrect).  A reused step is not executed but
+//	instead returns the same output as the original execution.
+//
+//	If `enableReuse` is not specified, correct tools should assume it
+//	is enabled by default.
+type WorkReuse struct {
+	// Class represents http://commonwl.org/cwltool#WorkReuse/class
+	//
+	// Always 'WorkReuse'
+	Class string
+
+	// EnableReuse represents http://commonwl.org/cwltool#WorkReuse/enableReuse
+	EnableReuse any
+
+	ExtensionFields map[string]any
+
+	metadata documentMetadata
+}
+
+// NetworkAccess represents http://commonwl.org/cwltool#NetworkAccess
+//
+//	Indicate whether a process requires outgoing IPv4/IPv6 network
+//	access.  Choice of IPv4 or IPv6 is implementation and site
+//	specific, correct tools must support both.
+//
+//	If `networkAccess` is false or not specified, tools must not
+//	assume network access, except for localhost (the loopback device).
+//
+//	If `networkAccess` is true, the tool must be able to make outgoing
+//	connections to network resources.  Resources may be on a private
+//	subnet or the public Internet.  However, implementations and sites
+//	may apply their own security policies to restrict what is
+//	accessible by the tool.
+//
+//	Enabling network access does not imply a publicly routable IP
+//	address or the ability to accept inbound connections.
+type NetworkAccess struct {
+	// Class represents http://commonwl.org/cwltool#NetworkAccess/class
+	//
+	// Always 'NetworkAccess'
+	Class string
+
+	// NetworkAccess represents http://commonwl.org/cwltool#NetworkAccess/networkAccess
+	NetworkAccess any
+
+	ExtensionFields map[string]any
+
+	metadata documentMetadata
+}
+
+// ProcessGenerator represents http://commonwl.org/cwltool#ProcessGenerator
+type ProcessGenerator struct {
+	// ID represents https://w3id.org/cwl/cwl#Process/id
+	//
+	// The unique identifier for this process object.
+	ID string
+
+	// Class represents http://commonwl.org/cwltool#ProcessGenerator/class
+	Class string
+
+	// Inputs represents https://w3id.org/cwl/cwl#inputs
+	//
+	// Defines the input parameters of the process.  The process is ready to
+	// run when all required input parameters are associated with concrete
+	// values.  Input parameters include a schema for each parameter which is
+	// used to validate the input object.  It may also be used to build a user
+	// interface for constructing the input object.
+	//
+	// When accepting an input object, all input parameters must have a value.
+	// If an input parameter is missing from the input object, it must be
+	// assigned a value of `null` (or the value of `default` for that
+	// parameter, if provided) for the purposes of validation and evaluation
+	// of expressions.
+	Inputs []*InputParameter
+
+	// Outputs represents https://w3id.org/cwl/cwl#outputs
+	//
+	// Defines the parameters representing the output of the process.  May be
+	// used to generate and/or validate the output object.
+	Outputs []*ExpressionToolOutputParameter
+
+	// Requirements represents https://w3id.org/cwl/cwl#requirements
+	//
+	// Declares requirements that apply to either the runtime environment or the
+	// workflow engine that must be met in order to execute this process.  If
+	// an implementation cannot satisfy all requirements, or a requirement is
+	// listed which is not recognized by the implementation, it is a fatal
+	// error and the implementation must not attempt to run the process,
+	// unless overridden at user option.
+	Requirements []any
+
+	// Hints represents https://w3id.org/cwl/cwl#hints
+	//
+	// Declares hints applying to either the runtime environment or the
+	// workflow engine that may be helpful in executing this process.  It is
+	// not an error if an implementation cannot satisfy all hints, however
+	// the implementation may report a warning.
+	Hints []any
+
+	// Label represents https://w3id.org/cwl/cwl#Process/label
+	//
+	// A short, human-readable label of this process object.
+	Label *string
+
+	// Doc represents https://w3id.org/cwl/cwl#Process/doc
+	//
+	// A long, human-readable description of this process object.
+	Doc *string
+
+	// CwlVersion represents https://w3id.org/cwl/cwl#cwlVersion
+	//
+	// CWL document version. Always required at the document root. Not
+	// required for a Process embedded inside another Process.
+	CwlVersion *CWLVersion
+
+	// Run represents https://w3id.org/cwl/cwl#run
+	//
+	// Specifies the process to run.
+	Run any
+
+	ExtensionFields map[string]any
+
+	metadata documentMetadata
+}
+
+// MPIRequirement represents http://commonwl.org/cwltool#MPIRequirement
+//
+//	Indicates that a process requires an MPI runtime.
+type MPIRequirement struct {
+	// Class represents http://commonwl.org/cwltool#MPIRequirement/class
+	//
+	// Always 'MPIRequirement'
+	Class string
+
+	// Processes represents http://commonwl.org/cwltool#MPIRequirement/processes
+	//
+	// The number of MPI processes to start. If you give a string,
+	// this will be evaluated as a CWL Expression and it must
+	// evaluate to an integer.
+	Processes any
+
+	ExtensionFields map[string]any
+
+	metadata documentMetadata
+}
+
+// CUDARequirement represents http://commonwl.org/cwltool#CUDARequirement
+//
+//	Require support for NVIDA CUDA (GPU hardware acceleration).
+type CUDARequirement struct {
+	// Class represents http://commonwl.org/cwltool#CUDARequirement/class
+	//
+	// cwltool:CUDARequirement
+	Class string
+
+	// CudaComputeCapability represents http://commonwl.org/cwltool#CUDARequirement/cudaComputeCapability
+	//
+	// CUDA hardware capability required to run the software, in X.Y
+	// format.
+	//
+	// * If this is a single value, it defines only the minimum
+	//   compute capability.  GPUs with higher capability are also
+	//   accepted.
+	//
+	// * If it is an array value, then only select GPUs with compute
+	//   capabilities that explicitly appear in the array.
+	CudaComputeCapability any
+
+	// CudaDeviceCountMax represents http://commonwl.org/cwltool#CUDARequirement/cudaDeviceCountMax
+	//
+	// Maximum number of GPU devices to request.  If not specified,
+	// same as `cudaDeviceCountMin`.
+	CudaDeviceCountMax any
+
+	// CudaDeviceCountMin represents http://commonwl.org/cwltool#CUDARequirement/cudaDeviceCountMin
+	//
+	// Minimum number of GPU devices to request.  If not specified,
+	// same as `cudaDeviceCountMax`.  If neither are specified,
+	// default 1.
+	CudaDeviceCountMin any
+
+	// CudaVersionMin represents http://commonwl.org/cwltool#CUDARequirement/cudaVersionMin
+	//
+	// Minimum CUDA version to run the software, in X.Y format.  This
+	// corresponds to a CUDA SDK release.  When running directly on
+	// the host (not in a container) the host must have a compatible
+	// CUDA SDK (matching the exact version, or, starting with CUDA
+	// 11.3, matching major version).  When run in a container, the
+	// container image should provide the CUDA runtime, and the host
+	// driver is injected into the container.  In this case, because
+	// CUDA drivers are backwards compatible, it is possible to
+	// use an older SDK with a newer driver across major versions.
+	//
+	// See https://docs.nvidia.com/deploy/cuda-compatibility/ for
+	// details.
+	CudaVersionMin string
+
+	ExtensionFields map[string]any
+
+	metadata documentMetadata
+}
+
+// ShmSize represents http://commonwl.org/cwltool#ShmSize
+type ShmSize struct {
+	// Class represents http://commonwl.org/cwltool#ShmSize/class
+	//
+	// cwltool:ShmSize
+	Class string
+
+	// ShmSize represents http://commonwl.org/cwltool#ShmSize/shmSize
+	//
+	// Size of /dev/shm. The format is `<number><unit>`. <number> must be greater
+	// than 0. Unit is optional and can be `b` (bytes), `k` (kilobytes), `m`
+	// (megabytes), or `g` (gigabytes). If you omit the unit, the default is
+	// bytes. If you omit the size entirely, the value is `64m`."
+	ShmSize string
+
+	ExtensionFields map[string]any
+
+	metadata documentMetadata
+}
+
 // PrimitiveType represents https://w3id.org/cwl/salad#PrimitiveType
 //
 //	Names of salad data types (based on Avro schema declarations).
@@ -3117,6 +3416,15 @@ const (
 	StepInputExpressionRequirementClassStepInputExpressionRequirement StepInputExpressionRequirementClass = "StepInputExpressionRequirement"
 )
 
+// LoadListingEnum represents http://commonwl.org/cwltool#LoadListingRequirement/loadListing/LoadListingEnum
+type LoadListingEnum string
+
+const (
+	LoadListingEnumNoListing      LoadListingEnum = "no_listing"
+	LoadListingEnumShallowListing LoadListingEnum = "shallow_listing"
+	LoadListingEnumDeepListing    LoadListingEnum = "deep_listing"
+)
+
 func (*RecordField) isDocumented() {}
 
 func (*CWLRecordField) isDocumented() {}
@@ -3236,3 +3544,23 @@ func (*ScatterFeatureRequirement) isProcessRequirement() {}
 func (*MultipleInputFeatureRequirement) isProcessRequirement() {}
 
 func (*StepInputExpressionRequirement) isProcessRequirement() {}
+
+func (*LoadListingRequirement) isProcessRequirement() {}
+
+func (*InplaceUpdateRequirement) isProcessRequirement() {}
+
+func (*Secrets) isProcessRequirement() {}
+
+func (*TimeLimit) isProcessRequirement() {}
+
+func (*WorkReuse) isProcessRequirement() {}
+
+func (*NetworkAccess) isProcessRequirement() {}
+
+func (*ProcessGenerator) isProcess() {}
+
+func (*MPIRequirement) isProcessRequirement() {}
+
+func (*CUDARequirement) isProcessRequirement() {}
+
+func (*ShmSize) isProcessRequirement() {}

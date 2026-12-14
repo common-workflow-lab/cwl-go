@@ -640,8 +640,8 @@ func loadCommandLineTool(node *yaml.Node, ctx *parseContext) (*CommandLineTool, 
 	value.Class = classField(reader, "class", "CommandLineTool", loadURIVocabCommandLineToolClass)
 	value.Inputs = requiredField(reader, "inputs", loadIDMapArrayOfCommandInputParameterByIDOrType)
 	value.Outputs = requiredField(reader, "outputs", loadIDMapArrayOfCommandOutputParameterByIDOrType)
-	value.Requirements = optionalField(reader, "requirements", loadIDMapOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementByClass)
-	value.Hints = optionalField(reader, "hints", loadIDMapOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrAnyByClass)
+	value.Requirements = optionalField(reader, "requirements", loadIDMapOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrLoadListingRequirementOrInplaceUpdateRequirementOrSecretsOrTimeLimitOrWorkReuseOrNetworkAccessOrMPIRequirementOrCUDARequirementOrShmSizeByClass)
+	value.Hints = optionalField(reader, "hints", loadIDMapOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrLoadListingRequirementOrInplaceUpdateRequirementOrSecretsOrTimeLimitOrWorkReuseOrNetworkAccessOrMPIRequirementOrCUDARequirementOrShmSizeOrAnyByClass)
 	value.Label = optionalField(reader, "label", loadOptionalString)
 	value.Doc = optionalField(reader, "doc", loadOptionalString)
 	value.CwlVersion = optionalField(reader, "cwlVersion", loadURIVocabOptionalCWLVersion)
@@ -824,8 +824,8 @@ func loadExpressionTool(node *yaml.Node, ctx *parseContext) (*ExpressionTool, er
 	value.Class = classField(reader, "class", "ExpressionTool", loadURIVocabExpressionToolClass)
 	value.Inputs = requiredField(reader, "inputs", loadIDMapArrayOfInputParameterByIDOrType)
 	value.Outputs = requiredField(reader, "outputs", loadIDMapArrayOfExpressionToolOutputParameterByIDOrType)
-	value.Requirements = optionalField(reader, "requirements", loadIDMapOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementByClass)
-	value.Hints = optionalField(reader, "hints", loadIDMapOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrAnyByClass)
+	value.Requirements = optionalField(reader, "requirements", loadIDMapOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrLoadListingRequirementOrInplaceUpdateRequirementOrSecretsOrTimeLimitOrWorkReuseOrNetworkAccessOrMPIRequirementOrCUDARequirementOrShmSizeByClass)
+	value.Hints = optionalField(reader, "hints", loadIDMapOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrLoadListingRequirementOrInplaceUpdateRequirementOrSecretsOrTimeLimitOrWorkReuseOrNetworkAccessOrMPIRequirementOrCUDARequirementOrShmSizeOrAnyByClass)
 	value.Label = optionalField(reader, "label", loadOptionalString)
 	value.Doc = optionalField(reader, "doc", loadOptionalString)
 	value.CwlVersion = optionalField(reader, "cwlVersion", loadURIVocabOptionalCWLVersion)
@@ -901,11 +901,11 @@ func loadWorkflowStep(node *yaml.Node, ctx *parseContext) (*WorkflowStep, error)
 	value.ID = requiredID(reader, "id")
 	value.In = requiredField(reader, "in", loadIDMapArrayOfWorkflowStepInputByIDOrSource)
 	value.Out = requiredField(reader, "out", loadURIIDArrayOfUnionOfStringOrWorkflowStepOutput)
-	value.Requirements = optionalField(reader, "requirements", loadIDMapOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementByClass)
+	value.Requirements = optionalField(reader, "requirements", loadIDMapOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrLoadListingRequirementOrInplaceUpdateRequirementOrSecretsOrTimeLimitOrWorkReuseOrNetworkAccessOrMPIRequirementOrCUDARequirementOrShmSizeByClass)
 	value.Hints = optionalField(reader, "hints", loadIDMapOptionalArrayOfAnyByClass)
 	value.Label = optionalField(reader, "label", loadOptionalString)
 	value.Doc = optionalField(reader, "doc", loadOptionalString)
-	value.Run = requiredField(reader, "run", loadURIUnionOfStringOrCommandLineToolOrExpressionToolOrWorkflow)
+	value.Run = requiredField(reader, "run", loadURIUnionOfStringOrCommandLineToolOrExpressionToolOrWorkflowOrProcessGenerator)
 	value.Scatter = optionalField(reader, "scatter", loadURIScope0OptionalUnionOfStringOrArrayOfString)
 	value.ScatterMethod = optionalField(reader, "scatterMethod", loadURIVocabOptionalScatterMethod)
 	value.ExtensionFields, err = reader.finish("WorkflowStep")
@@ -925,8 +925,8 @@ func loadWorkflow(node *yaml.Node, ctx *parseContext) (*Workflow, error) {
 	value.Class = classField(reader, "class", "Workflow", loadURIVocabWorkflowClass)
 	value.Inputs = requiredField(reader, "inputs", loadIDMapArrayOfInputParameterByIDOrType)
 	value.Outputs = requiredField(reader, "outputs", loadIDMapArrayOfWorkflowOutputParameterByIDOrType)
-	value.Requirements = optionalField(reader, "requirements", loadIDMapOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementByClass)
-	value.Hints = optionalField(reader, "hints", loadIDMapOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrAnyByClass)
+	value.Requirements = optionalField(reader, "requirements", loadIDMapOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrLoadListingRequirementOrInplaceUpdateRequirementOrSecretsOrTimeLimitOrWorkReuseOrNetworkAccessOrMPIRequirementOrCUDARequirementOrShmSizeByClass)
+	value.Hints = optionalField(reader, "hints", loadIDMapOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrLoadListingRequirementOrInplaceUpdateRequirementOrSecretsOrTimeLimitOrWorkReuseOrNetworkAccessOrMPIRequirementOrCUDARequirementOrShmSizeOrAnyByClass)
 	value.Label = optionalField(reader, "label", loadOptionalString)
 	value.Doc = optionalField(reader, "doc", loadOptionalString)
 	value.CwlVersion = optionalField(reader, "cwlVersion", loadURIVocabOptionalCWLVersion)
@@ -988,6 +988,167 @@ func loadStepInputExpressionRequirement(node *yaml.Node, ctx *parseContext) (*St
 	value := &StepInputExpressionRequirement{metadata: ctx.metadata()}
 	value.Class = classField(reader, "class", "StepInputExpressionRequirement", loadURIVocabStepInputExpressionRequirementClass)
 	value.ExtensionFields, err = reader.finish("StepInputExpressionRequirement")
+	if err != nil {
+		return nil, err
+	}
+	return value, nil
+}
+
+func loadLoadListingRequirement(node *yaml.Node, ctx *parseContext) (*LoadListingRequirement, error) {
+	reader, err := newRecordReader(node, ctx)
+	if err != nil {
+		return nil, err
+	}
+	value := &LoadListingRequirement{metadata: ctx.metadata()}
+	value.Class = classField(reader, "class", "LoadListingRequirement", loadURIVocabString)
+	value.LoadListing = requiredField(reader, "loadListing", loadLoadListingEnum)
+	value.ExtensionFields, err = reader.finish("LoadListingRequirement")
+	if err != nil {
+		return nil, err
+	}
+	return value, nil
+}
+
+func loadInplaceUpdateRequirement(node *yaml.Node, ctx *parseContext) (*InplaceUpdateRequirement, error) {
+	reader, err := newRecordReader(node, ctx)
+	if err != nil {
+		return nil, err
+	}
+	value := &InplaceUpdateRequirement{metadata: ctx.metadata()}
+	value.Class = classField(reader, "class", "InplaceUpdateRequirement", loadURIVocabString)
+	value.InplaceUpdate = requiredField(reader, "inplaceUpdate", parseBool)
+	value.ExtensionFields, err = reader.finish("InplaceUpdateRequirement")
+	if err != nil {
+		return nil, err
+	}
+	return value, nil
+}
+
+func loadSecrets(node *yaml.Node, ctx *parseContext) (*Secrets, error) {
+	reader, err := newRecordReader(node, ctx)
+	if err != nil {
+		return nil, err
+	}
+	value := &Secrets{metadata: ctx.metadata()}
+	value.Class = classField(reader, "class", "Secrets", loadURIVocabString)
+	value.Secrets = requiredField(reader, "secrets", loadURIScope0ArrayOfString)
+	value.ExtensionFields, err = reader.finish("Secrets")
+	if err != nil {
+		return nil, err
+	}
+	return value, nil
+}
+
+func loadTimeLimit(node *yaml.Node, ctx *parseContext) (*TimeLimit, error) {
+	reader, err := newRecordReader(node, ctx)
+	if err != nil {
+		return nil, err
+	}
+	value := &TimeLimit{metadata: ctx.metadata()}
+	value.Class = classField(reader, "class", "TimeLimit", loadURIVocabString)
+	value.Timelimit = requiredField(reader, "timelimit", loadUnionOfLongOrString)
+	value.ExtensionFields, err = reader.finish("TimeLimit")
+	if err != nil {
+		return nil, err
+	}
+	return value, nil
+}
+
+func loadWorkReuse(node *yaml.Node, ctx *parseContext) (*WorkReuse, error) {
+	reader, err := newRecordReader(node, ctx)
+	if err != nil {
+		return nil, err
+	}
+	value := &WorkReuse{metadata: ctx.metadata()}
+	value.Class = classField(reader, "class", "WorkReuse", loadURIVocabString)
+	value.EnableReuse = requiredField(reader, "enableReuse", loadUnionOfBoolOrString)
+	value.ExtensionFields, err = reader.finish("WorkReuse")
+	if err != nil {
+		return nil, err
+	}
+	return value, nil
+}
+
+func loadNetworkAccess(node *yaml.Node, ctx *parseContext) (*NetworkAccess, error) {
+	reader, err := newRecordReader(node, ctx)
+	if err != nil {
+		return nil, err
+	}
+	value := &NetworkAccess{metadata: ctx.metadata()}
+	value.Class = classField(reader, "class", "NetworkAccess", loadURIVocabString)
+	value.NetworkAccess = requiredField(reader, "networkAccess", loadUnionOfBoolOrString)
+	value.ExtensionFields, err = reader.finish("NetworkAccess")
+	if err != nil {
+		return nil, err
+	}
+	return value, nil
+}
+
+func loadProcessGenerator(node *yaml.Node, ctx *parseContext) (*ProcessGenerator, error) {
+	reader, err := newRecordReader(node, ctx)
+	if err != nil {
+		return nil, err
+	}
+	value := &ProcessGenerator{metadata: ctx.metadata()}
+	value.ID = optionalID(reader, "id")
+	value.Class = classField(reader, "class", "ProcessGenerator", loadURIVocabString)
+	value.Inputs = requiredField(reader, "inputs", loadIDMapArrayOfInputParameterByIDOrType)
+	value.Outputs = requiredField(reader, "outputs", loadIDMapArrayOfExpressionToolOutputParameterByIDOrType)
+	value.Requirements = optionalField(reader, "requirements", loadIDMapOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrLoadListingRequirementOrInplaceUpdateRequirementOrSecretsOrTimeLimitOrWorkReuseOrNetworkAccessOrMPIRequirementOrCUDARequirementOrShmSizeByClass)
+	value.Hints = optionalField(reader, "hints", loadIDMapOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrLoadListingRequirementOrInplaceUpdateRequirementOrSecretsOrTimeLimitOrWorkReuseOrNetworkAccessOrMPIRequirementOrCUDARequirementOrShmSizeOrAnyByClass)
+	value.Label = optionalField(reader, "label", loadOptionalString)
+	value.Doc = optionalField(reader, "doc", loadOptionalString)
+	value.CwlVersion = optionalField(reader, "cwlVersion", loadURIVocabOptionalCWLVersion)
+	value.Run = requiredField(reader, "run", loadURIUnionOfStringOrCommandLineToolOrExpressionToolOrWorkflowOrProcessGenerator)
+	value.ExtensionFields, err = reader.finish("ProcessGenerator")
+	if err != nil {
+		return nil, err
+	}
+	return value, nil
+}
+
+func loadMPIRequirement(node *yaml.Node, ctx *parseContext) (*MPIRequirement, error) {
+	reader, err := newRecordReader(node, ctx)
+	if err != nil {
+		return nil, err
+	}
+	value := &MPIRequirement{metadata: ctx.metadata()}
+	value.Class = classField(reader, "class", "MPIRequirement", loadURIVocabString)
+	value.Processes = requiredField(reader, "processes", loadUnionOfIntOrString)
+	value.ExtensionFields, err = reader.finish("MPIRequirement")
+	if err != nil {
+		return nil, err
+	}
+	return value, nil
+}
+
+func loadCUDARequirement(node *yaml.Node, ctx *parseContext) (*CUDARequirement, error) {
+	reader, err := newRecordReader(node, ctx)
+	if err != nil {
+		return nil, err
+	}
+	value := &CUDARequirement{metadata: ctx.metadata()}
+	value.Class = classField(reader, "class", "CUDARequirement", loadURIVocabString)
+	value.CudaComputeCapability = requiredField(reader, "cudaComputeCapability", loadUnionOfStringOrArrayOfString)
+	value.CudaDeviceCountMax = optionalField(reader, "cudaDeviceCountMax", loadOptionalUnionOfIntOrString)
+	value.CudaDeviceCountMin = optionalField(reader, "cudaDeviceCountMin", loadOptionalUnionOfIntOrString)
+	value.CudaVersionMin = requiredField(reader, "cudaVersionMin", parseString)
+	value.ExtensionFields, err = reader.finish("CUDARequirement")
+	if err != nil {
+		return nil, err
+	}
+	return value, nil
+}
+
+func loadShmSize(node *yaml.Node, ctx *parseContext) (*ShmSize, error) {
+	reader, err := newRecordReader(node, ctx)
+	if err != nil {
+		return nil, err
+	}
+	value := &ShmSize{metadata: ctx.metadata()}
+	value.Class = classField(reader, "class", "ShmSize", loadURIVocabString)
+	value.ShmSize = requiredField(reader, "shmSize", parseString)
+	value.ExtensionFields, err = reader.finish("ShmSize")
 	if err != nil {
 		return nil, err
 	}
@@ -1366,36 +1527,36 @@ func loadIDMapArrayOfOutputParameterByIDOrType(node *yaml.Node, ctx *parseContex
 	return parseIDMap(node, ctx, "id", "type", loadArrayOfOutputParameter)
 }
 
-func loadUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirement(node *yaml.Node, ctx *parseContext) (any, error) {
-	return anyOf(node, ctx, erase(loadInlineJavascriptRequirement), erase(loadSchemaDefRequirement), erase(loadDockerRequirement), erase(loadSoftwareRequirement), erase(loadInitialWorkDirRequirement), erase(loadEnvVarRequirement), erase(loadShellCommandRequirement), erase(loadResourceRequirement), erase(loadSubworkflowFeatureRequirement), erase(loadScatterFeatureRequirement), erase(loadMultipleInputFeatureRequirement), erase(loadStepInputExpressionRequirement))
+func loadUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrLoadListingRequirementOrInplaceUpdateRequirementOrSecretsOrTimeLimitOrWorkReuseOrNetworkAccessOrMPIRequirementOrCUDARequirementOrShmSize(node *yaml.Node, ctx *parseContext) (any, error) {
+	return anyOf(node, ctx, erase(loadInlineJavascriptRequirement), erase(loadSchemaDefRequirement), erase(loadDockerRequirement), erase(loadSoftwareRequirement), erase(loadInitialWorkDirRequirement), erase(loadEnvVarRequirement), erase(loadShellCommandRequirement), erase(loadResourceRequirement), erase(loadSubworkflowFeatureRequirement), erase(loadScatterFeatureRequirement), erase(loadMultipleInputFeatureRequirement), erase(loadStepInputExpressionRequirement), erase(loadLoadListingRequirement), erase(loadInplaceUpdateRequirement), erase(loadSecrets), erase(loadTimeLimit), erase(loadWorkReuse), erase(loadNetworkAccess), erase(loadMPIRequirement), erase(loadCUDARequirement), erase(loadShmSize))
 }
 
-func loadArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirement(node *yaml.Node, ctx *parseContext) ([]any, error) {
-	return parseArray(node, ctx, loadUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirement)
+func loadArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrLoadListingRequirementOrInplaceUpdateRequirementOrSecretsOrTimeLimitOrWorkReuseOrNetworkAccessOrMPIRequirementOrCUDARequirementOrShmSize(node *yaml.Node, ctx *parseContext) ([]any, error) {
+	return parseArray(node, ctx, loadUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrLoadListingRequirementOrInplaceUpdateRequirementOrSecretsOrTimeLimitOrWorkReuseOrNetworkAccessOrMPIRequirementOrCUDARequirementOrShmSize)
 }
 
-func loadOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirement(node *yaml.Node, ctx *parseContext) ([]any, error) {
-	return parseNullable(node, ctx, loadArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirement)
+func loadOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrLoadListingRequirementOrInplaceUpdateRequirementOrSecretsOrTimeLimitOrWorkReuseOrNetworkAccessOrMPIRequirementOrCUDARequirementOrShmSize(node *yaml.Node, ctx *parseContext) ([]any, error) {
+	return parseNullable(node, ctx, loadArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrLoadListingRequirementOrInplaceUpdateRequirementOrSecretsOrTimeLimitOrWorkReuseOrNetworkAccessOrMPIRequirementOrCUDARequirementOrShmSize)
 }
 
-func loadIDMapOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementByClass(node *yaml.Node, ctx *parseContext) ([]any, error) {
-	return parseIDMap(node, ctx, "class", "", loadOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirement)
+func loadIDMapOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrLoadListingRequirementOrInplaceUpdateRequirementOrSecretsOrTimeLimitOrWorkReuseOrNetworkAccessOrMPIRequirementOrCUDARequirementOrShmSizeByClass(node *yaml.Node, ctx *parseContext) ([]any, error) {
+	return parseIDMap(node, ctx, "class", "", loadOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrLoadListingRequirementOrInplaceUpdateRequirementOrSecretsOrTimeLimitOrWorkReuseOrNetworkAccessOrMPIRequirementOrCUDARequirementOrShmSize)
 }
 
-func loadUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrAny(node *yaml.Node, ctx *parseContext) (any, error) {
-	return anyOf(node, ctx, erase(loadInlineJavascriptRequirement), erase(loadSchemaDefRequirement), erase(loadDockerRequirement), erase(loadSoftwareRequirement), erase(loadInitialWorkDirRequirement), erase(loadEnvVarRequirement), erase(loadShellCommandRequirement), erase(loadResourceRequirement), erase(loadSubworkflowFeatureRequirement), erase(loadScatterFeatureRequirement), erase(loadMultipleInputFeatureRequirement), erase(loadStepInputExpressionRequirement), erase(parseAny))
+func loadUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrLoadListingRequirementOrInplaceUpdateRequirementOrSecretsOrTimeLimitOrWorkReuseOrNetworkAccessOrMPIRequirementOrCUDARequirementOrShmSizeOrAny(node *yaml.Node, ctx *parseContext) (any, error) {
+	return anyOf(node, ctx, erase(loadInlineJavascriptRequirement), erase(loadSchemaDefRequirement), erase(loadDockerRequirement), erase(loadSoftwareRequirement), erase(loadInitialWorkDirRequirement), erase(loadEnvVarRequirement), erase(loadShellCommandRequirement), erase(loadResourceRequirement), erase(loadSubworkflowFeatureRequirement), erase(loadScatterFeatureRequirement), erase(loadMultipleInputFeatureRequirement), erase(loadStepInputExpressionRequirement), erase(loadLoadListingRequirement), erase(loadInplaceUpdateRequirement), erase(loadSecrets), erase(loadTimeLimit), erase(loadWorkReuse), erase(loadNetworkAccess), erase(loadMPIRequirement), erase(loadCUDARequirement), erase(loadShmSize), erase(parseAny))
 }
 
-func loadArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrAny(node *yaml.Node, ctx *parseContext) ([]any, error) {
-	return parseArray(node, ctx, loadUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrAny)
+func loadArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrLoadListingRequirementOrInplaceUpdateRequirementOrSecretsOrTimeLimitOrWorkReuseOrNetworkAccessOrMPIRequirementOrCUDARequirementOrShmSizeOrAny(node *yaml.Node, ctx *parseContext) ([]any, error) {
+	return parseArray(node, ctx, loadUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrLoadListingRequirementOrInplaceUpdateRequirementOrSecretsOrTimeLimitOrWorkReuseOrNetworkAccessOrMPIRequirementOrCUDARequirementOrShmSizeOrAny)
 }
 
-func loadOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrAny(node *yaml.Node, ctx *parseContext) ([]any, error) {
-	return parseNullable(node, ctx, loadArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrAny)
+func loadOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrLoadListingRequirementOrInplaceUpdateRequirementOrSecretsOrTimeLimitOrWorkReuseOrNetworkAccessOrMPIRequirementOrCUDARequirementOrShmSizeOrAny(node *yaml.Node, ctx *parseContext) ([]any, error) {
+	return parseNullable(node, ctx, loadArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrLoadListingRequirementOrInplaceUpdateRequirementOrSecretsOrTimeLimitOrWorkReuseOrNetworkAccessOrMPIRequirementOrCUDARequirementOrShmSizeOrAny)
 }
 
-func loadIDMapOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrAnyByClass(node *yaml.Node, ctx *parseContext) ([]any, error) {
-	return parseIDMap(node, ctx, "class", "", loadOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrAny)
+func loadIDMapOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrLoadListingRequirementOrInplaceUpdateRequirementOrSecretsOrTimeLimitOrWorkReuseOrNetworkAccessOrMPIRequirementOrCUDARequirementOrShmSizeOrAnyByClass(node *yaml.Node, ctx *parseContext) ([]any, error) {
+	return parseIDMap(node, ctx, "class", "", loadOptionalArrayOfUnionOfInlineJavascriptRequirementOrSchemaDefRequirementOrDockerRequirementOrSoftwareRequirementOrInitialWorkDirRequirementOrEnvVarRequirementOrShellCommandRequirementOrResourceRequirementOrSubworkflowFeatureRequirementOrScatterFeatureRequirementOrMultipleInputFeatureRequirementOrStepInputExpressionRequirementOrLoadListingRequirementOrInplaceUpdateRequirementOrSecretsOrTimeLimitOrWorkReuseOrNetworkAccessOrMPIRequirementOrCUDARequirementOrShmSizeOrAny)
 }
 
 func loadOptionalCWLVersion(node *yaml.Node, ctx *parseContext) (*CWLVersion, error) {
@@ -1718,12 +1879,12 @@ func loadIDMapOptionalArrayOfAnyByClass(node *yaml.Node, ctx *parseContext) ([]a
 	return parseIDMap(node, ctx, "class", "", loadOptionalArrayOfAny)
 }
 
-func loadUnionOfStringOrCommandLineToolOrExpressionToolOrWorkflow(node *yaml.Node, ctx *parseContext) (any, error) {
-	return anyOf(node, ctx, erase(parseString), erase(loadCommandLineTool), erase(loadExpressionTool), erase(loadWorkflow))
+func loadUnionOfStringOrCommandLineToolOrExpressionToolOrWorkflowOrProcessGenerator(node *yaml.Node, ctx *parseContext) (any, error) {
+	return anyOf(node, ctx, erase(parseString), erase(loadCommandLineTool), erase(loadExpressionTool), erase(loadWorkflow), erase(loadProcessGenerator))
 }
 
-func loadURIUnionOfStringOrCommandLineToolOrExpressionToolOrWorkflow(node *yaml.Node, ctx *parseContext) (any, error) {
-	return parseURI(node, ctx, linkRules{expansion{false, false, -1}, false}, loadUnionOfStringOrCommandLineToolOrExpressionToolOrWorkflow)
+func loadURIUnionOfStringOrCommandLineToolOrExpressionToolOrWorkflowOrProcessGenerator(node *yaml.Node, ctx *parseContext) (any, error) {
+	return parseURI(node, ctx, linkRules{expansion{false, false, -1}, false}, loadUnionOfStringOrCommandLineToolOrExpressionToolOrWorkflowOrProcessGenerator)
 }
 
 func loadURIScope0OptionalUnionOfStringOrArrayOfString(node *yaml.Node, ctx *parseContext) (any, error) {
@@ -1794,23 +1955,40 @@ func loadURIVocabStepInputExpressionRequirementClass(node *yaml.Node, ctx *parse
 	return parseURI(node, ctx, linkRules{expansion{false, true, -1}, false}, loadStepInputExpressionRequirementClass)
 }
 
-func loadUnionOfCommandLineToolOrExpressionToolOrWorkflow(node *yaml.Node, ctx *parseContext) (any, error) {
-	return anyOf(node, ctx, erase(loadCommandLineTool), erase(loadExpressionTool), erase(loadWorkflow))
+func loadURIVocabString(node *yaml.Node, ctx *parseContext) (string, error) {
+	return parseURI(node, ctx, linkRules{expansion{false, true, -1}, false}, parseString)
 }
 
-func loadArrayOfUnionOfCommandLineToolOrExpressionToolOrWorkflow(node *yaml.Node, ctx *parseContext) ([]any, error) {
-	return parseArray(node, ctx, loadUnionOfCommandLineToolOrExpressionToolOrWorkflow)
+func loadLoadListingEnum(node *yaml.Node, ctx *parseContext) (LoadListingEnum, error) {
+	return parseEnum(node, ctx, LoadListingEnumNoListing, LoadListingEnumShallowListing, LoadListingEnumDeepListing)
 }
 
-func loadUnionOfCommandLineToolOrExpressionToolOrWorkflowOrArrayOfUnionOfCommandLineToolOrExpressionToolOrWorkflow(node *yaml.Node, ctx *parseContext) (any, error) {
-	return anyOf(node, ctx, erase(loadCommandLineTool), erase(loadExpressionTool), erase(loadWorkflow), erase(loadArrayOfUnionOfCommandLineToolOrExpressionToolOrWorkflow))
+func loadURIScope0ArrayOfString(node *yaml.Node, ctx *parseContext) ([]string, error) {
+	return parseURI(node, ctx, linkRules{expansion{false, false, 0}, false}, loadArrayOfString)
 }
 
-var rootLoader = erase(loadUnionOfCommandLineToolOrExpressionToolOrWorkflowOrArrayOfUnionOfCommandLineToolOrExpressionToolOrWorkflow)
+func loadUnionOfBoolOrString(node *yaml.Node, ctx *parseContext) (any, error) {
+	return anyOf(node, ctx, erase(parseBool), erase(parseString))
+}
+
+func loadUnionOfCommandLineToolOrExpressionToolOrWorkflowOrProcessGenerator(node *yaml.Node, ctx *parseContext) (any, error) {
+	return anyOf(node, ctx, erase(loadCommandLineTool), erase(loadExpressionTool), erase(loadWorkflow), erase(loadProcessGenerator))
+}
+
+func loadArrayOfUnionOfCommandLineToolOrExpressionToolOrWorkflowOrProcessGenerator(node *yaml.Node, ctx *parseContext) ([]any, error) {
+	return parseArray(node, ctx, loadUnionOfCommandLineToolOrExpressionToolOrWorkflowOrProcessGenerator)
+}
+
+func loadUnionOfCommandLineToolOrExpressionToolOrWorkflowOrProcessGeneratorOrArrayOfUnionOfCommandLineToolOrExpressionToolOrWorkflowOrProcessGenerator(node *yaml.Node, ctx *parseContext) (any, error) {
+	return anyOf(node, ctx, erase(loadCommandLineTool), erase(loadExpressionTool), erase(loadWorkflow), erase(loadProcessGenerator), erase(loadArrayOfUnionOfCommandLineToolOrExpressionToolOrWorkflowOrProcessGenerator))
+}
+
+var rootLoader = erase(loadUnionOfCommandLineToolOrExpressionToolOrWorkflowOrProcessGeneratorOrArrayOfUnionOfCommandLineToolOrExpressionToolOrWorkflowOrProcessGenerator)
 
 var vocabulary = map[string]string{
 	"Any":                             "https://w3id.org/cwl/salad#Any",
 	"ArraySchema":                     "https://w3id.org/cwl/salad#ArraySchema",
+	"CUDARequirement":                 "http://commonwl.org/cwltool#CUDARequirement",
 	"CWLArraySchema":                  "https://w3id.org/cwl/cwl#CWLArraySchema",
 	"CWLInputFile":                    "https://w3id.org/cwl/cwl#CWLInputFile",
 	"CWLObjectType":                   "https://w3id.org/cwl/cwl#CWLObjectType",
@@ -1847,6 +2025,7 @@ var vocabulary = map[string]string{
 	"File":                            "https://w3id.org/cwl/cwl#File",
 	"InitialWorkDirRequirement":       "https://w3id.org/cwl/cwl#InitialWorkDirRequirement",
 	"InlineJavascriptRequirement":     "https://w3id.org/cwl/cwl#InlineJavascriptRequirement",
+	"InplaceUpdateRequirement":        "http://commonwl.org/cwltool#InplaceUpdateRequirement",
 	"InputArraySchema":                "https://w3id.org/cwl/cwl#InputArraySchema",
 	"InputBinding":                    "https://w3id.org/cwl/cwl#InputBinding",
 	"InputEnumSchema":                 "https://w3id.org/cwl/cwl#InputEnumSchema",
@@ -1856,8 +2035,11 @@ var vocabulary = map[string]string{
 	"InputRecordSchema":               "https://w3id.org/cwl/cwl#InputRecordSchema",
 	"InputSchema":                     "https://w3id.org/cwl/cwl#InputSchema",
 	"LinkMergeMethod":                 "https://w3id.org/cwl/cwl#LinkMergeMethod",
+	"LoadListingRequirement":          "http://commonwl.org/cwltool#LoadListingRequirement",
+	"MPIRequirement":                  "http://commonwl.org/cwltool#MPIRequirement",
 	"MapSchema":                       "https://w3id.org/cwl/salad#MapSchema",
 	"MultipleInputFeatureRequirement": "https://w3id.org/cwl/cwl#MultipleInputFeatureRequirement",
+	"NetworkAccess":                   "http://commonwl.org/cwltool#NetworkAccess",
 	"OutputArraySchema":               "https://w3id.org/cwl/cwl#OutputArraySchema",
 	"OutputBinding":                   "https://w3id.org/cwl/cwl#OutputBinding",
 	"OutputEnumSchema":                "https://w3id.org/cwl/cwl#OutputEnumSchema",
@@ -1869,6 +2051,7 @@ var vocabulary = map[string]string{
 	"Parameter":                       "https://w3id.org/cwl/cwl#Parameter",
 	"PrimitiveType":                   "https://w3id.org/cwl/salad#PrimitiveType",
 	"Process":                         "https://w3id.org/cwl/cwl#Process",
+	"ProcessGenerator":                "http://commonwl.org/cwltool#ProcessGenerator",
 	"ProcessRequirement":              "https://w3id.org/cwl/cwl#ProcessRequirement",
 	"RecordField":                     "https://w3id.org/cwl/salad#RecordField",
 	"RecordSchema":                    "https://w3id.org/cwl/salad#RecordSchema",
@@ -1877,13 +2060,17 @@ var vocabulary = map[string]string{
 	"ScatterMethod":                   "https://w3id.org/cwl/cwl#ScatterMethod",
 	"SchemaBase":                      "https://w3id.org/cwl/cwl#SchemaBase",
 	"SchemaDefRequirement":            "https://w3id.org/cwl/cwl#SchemaDefRequirement",
+	"Secrets":                         "http://commonwl.org/cwltool#Secrets",
 	"ShellCommandRequirement":         "https://w3id.org/cwl/cwl#ShellCommandRequirement",
+	"ShmSize":                         "http://commonwl.org/cwltool#ShmSize",
 	"Sink":                            "https://w3id.org/cwl/cwl#Sink",
 	"SoftwarePackage":                 "https://w3id.org/cwl/cwl#SoftwarePackage",
 	"SoftwareRequirement":             "https://w3id.org/cwl/cwl#SoftwareRequirement",
 	"StepInputExpressionRequirement":  "https://w3id.org/cwl/cwl#StepInputExpressionRequirement",
 	"SubworkflowFeatureRequirement":   "https://w3id.org/cwl/cwl#SubworkflowFeatureRequirement",
+	"TimeLimit":                       "http://commonwl.org/cwltool#TimeLimit",
 	"UnionSchema":                     "https://w3id.org/cwl/salad#UnionSchema",
+	"WorkReuse":                       "http://commonwl.org/cwltool#WorkReuse",
 	"Workflow":                        "https://w3id.org/cwl/cwl#Workflow",
 	"WorkflowOutputParameter":         "https://w3id.org/cwl/cwl#WorkflowOutputParameter",
 	"WorkflowStep":                    "https://w3id.org/cwl/cwl#WorkflowStep",
@@ -1891,6 +2078,7 @@ var vocabulary = map[string]string{
 	"WorkflowStepOutput":              "https://w3id.org/cwl/cwl#WorkflowStepOutput",
 	"array":                           "https://w3id.org/cwl/salad#array",
 	"boolean":                         "http://www.w3.org/2001/XMLSchema#boolean",
+	"deep_listing":                    "http://commonwl.org/cwltool#LoadListingRequirement/loadListing/LoadListingEnum/deep_listing",
 	"dotproduct":                      "https://w3id.org/cwl/cwl#ScatterMethod/dotproduct",
 	"double":                          "http://www.w3.org/2001/XMLSchema#double",
 	"enum":                            "https://w3id.org/cwl/salad#enum",
@@ -1902,8 +2090,10 @@ var vocabulary = map[string]string{
 	"merge_flattened":                 "https://w3id.org/cwl/cwl#LinkMergeMethod/merge_flattened",
 	"merge_nested":                    "https://w3id.org/cwl/cwl#LinkMergeMethod/merge_nested",
 	"nested_crossproduct":             "https://w3id.org/cwl/cwl#ScatterMethod/nested_crossproduct",
+	"no_listing":                      "http://commonwl.org/cwltool#LoadListingRequirement/loadListing/LoadListingEnum/no_listing",
 	"null":                            "https://w3id.org/cwl/salad#null",
 	"record":                          "https://w3id.org/cwl/salad#record",
+	"shallow_listing":                 "http://commonwl.org/cwltool#LoadListingRequirement/loadListing/LoadListingEnum/shallow_listing",
 	"stderr":                          "https://w3id.org/cwl/cwl#stderr",
 	"stdout":                          "https://w3id.org/cwl/cwl#stdout",
 	"string":                          "http://www.w3.org/2001/XMLSchema#string",

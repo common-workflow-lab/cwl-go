@@ -27,8 +27,8 @@ generate() {
     mv "$package/go.mod" "$package/go.sum" .
 }
 
-generate cwl10 0 common-workflow-language v1.0/v1.0 v1.0/CommonWorkflowLanguage.yml
-generate cwl11 1 cwl-v1.1 tests CommonWorkflowLanguage.yml
+generate cwl10 0 common-workflow-language v1.0/v1.0 v1.0/extensions.yml
+generate cwl11 1 cwl-v1.1 tests extensions.yml
 generate cwl12 2 cwl-v1.2 tests extensions.yml
 sed "s|^module .*|module github.com/hat-im/cwl-go|" go.mod > "$work/go.mod"
 cp "$work/go.mod" go.mod

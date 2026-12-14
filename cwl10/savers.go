@@ -543,3 +543,84 @@ func (value *StepInputExpressionRequirement) save(baseURI string, relativeURIs b
 	saver.class("class", value.Class)
 	return saver.finish(top)
 }
+
+func (value *LoadListingRequirement) save(baseURI string, relativeURIs bool, top bool) map[string]any {
+	saver := newRecordSaver(value.metadata, value.ExtensionFields, baseURI, "", relativeURIs)
+	saver.class("class", value.Class)
+	saver.field("loadListing", value.LoadListing)
+	return saver.finish(top)
+}
+
+func (value *InplaceUpdateRequirement) save(baseURI string, relativeURIs bool, top bool) map[string]any {
+	saver := newRecordSaver(value.metadata, value.ExtensionFields, baseURI, "", relativeURIs)
+	saver.class("class", value.Class)
+	saver.field("inplaceUpdate", value.InplaceUpdate)
+	return saver.finish(top)
+}
+
+func (value *Secrets) save(baseURI string, relativeURIs bool, top bool) map[string]any {
+	saver := newRecordSaver(value.metadata, value.ExtensionFields, baseURI, "", relativeURIs)
+	saver.class("class", value.Class)
+	saver.uri("secrets", value.Secrets, 0)
+	return saver.finish(top)
+}
+
+func (value *TimeLimit) save(baseURI string, relativeURIs bool, top bool) map[string]any {
+	saver := newRecordSaver(value.metadata, value.ExtensionFields, baseURI, "", relativeURIs)
+	saver.class("class", value.Class)
+	saver.field("timelimit", value.Timelimit)
+	return saver.finish(top)
+}
+
+func (value *WorkReuse) save(baseURI string, relativeURIs bool, top bool) map[string]any {
+	saver := newRecordSaver(value.metadata, value.ExtensionFields, baseURI, "", relativeURIs)
+	saver.class("class", value.Class)
+	saver.field("enableReuse", value.EnableReuse)
+	return saver.finish(top)
+}
+
+func (value *NetworkAccess) save(baseURI string, relativeURIs bool, top bool) map[string]any {
+	saver := newRecordSaver(value.metadata, value.ExtensionFields, baseURI, "", relativeURIs)
+	saver.class("class", value.Class)
+	saver.field("networkAccess", value.NetworkAccess)
+	return saver.finish(top)
+}
+
+func (value *ProcessGenerator) save(baseURI string, relativeURIs bool, top bool) map[string]any {
+	saver := newRecordSaver(value.metadata, value.ExtensionFields, baseURI, value.ID, relativeURIs)
+	saver.id("id", value.ID)
+	saver.class("class", value.Class)
+	saver.field("inputs", value.Inputs)
+	saver.field("outputs", value.Outputs)
+	saver.field("requirements", value.Requirements)
+	saver.field("hints", value.Hints)
+	saver.field("label", value.Label)
+	saver.field("doc", value.Doc)
+	saver.uri("cwlVersion", value.CwlVersion, 0)
+	saver.uri("run", value.Run, 0)
+	return saver.finish(top)
+}
+
+func (value *MPIRequirement) save(baseURI string, relativeURIs bool, top bool) map[string]any {
+	saver := newRecordSaver(value.metadata, value.ExtensionFields, baseURI, "", relativeURIs)
+	saver.class("class", value.Class)
+	saver.field("processes", value.Processes)
+	return saver.finish(top)
+}
+
+func (value *CUDARequirement) save(baseURI string, relativeURIs bool, top bool) map[string]any {
+	saver := newRecordSaver(value.metadata, value.ExtensionFields, baseURI, "", relativeURIs)
+	saver.class("class", value.Class)
+	saver.field("cudaComputeCapability", value.CudaComputeCapability)
+	saver.field("cudaDeviceCountMax", value.CudaDeviceCountMax)
+	saver.field("cudaDeviceCountMin", value.CudaDeviceCountMin)
+	saver.field("cudaVersionMin", value.CudaVersionMin)
+	return saver.finish(top)
+}
+
+func (value *ShmSize) save(baseURI string, relativeURIs bool, top bool) map[string]any {
+	saver := newRecordSaver(value.metadata, value.ExtensionFields, baseURI, "", relativeURIs)
+	saver.class("class", value.Class)
+	saver.field("shmSize", value.ShmSize)
+	return saver.finish(top)
+}
