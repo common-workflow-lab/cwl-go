@@ -20,7 +20,7 @@ generate() {
         fi
     done
     schema-salad-tool --codegen go \
-        --codegen-package "github.com/hat-im/cwl-go/$package" \
+        --codegen-package "github.com/common-workflow-lab/cwl-go/$package" \
         --codegen-target "$package" \
         --codegen-examples "$examples" \
         "$schema"
@@ -30,5 +30,5 @@ generate() {
 generate cwl10 0 common-workflow-language v1.0/v1.0 v1.0/extensions.yml
 generate cwl11 1 cwl-v1.1 tests extensions.yml
 generate cwl12 2 cwl-v1.2 tests extensions.yml
-sed "s|^module .*|module github.com/hat-im/cwl-go|" go.mod > "$work/go.mod"
+sed "s|^module .*|module github.com/common-workflow-lab/cwl-go|" go.mod > "$work/go.mod"
 cp "$work/go.mod" go.mod

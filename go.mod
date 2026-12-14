@@ -1,4 +1,4 @@
-module github.com/hat-im/cwl-go
+module github.com/common-workflow-lab/cwl-go
 
 go 1.23
 

@@ -6,7 +6,7 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"github.com/hat-im/cwl-go/cwl12"
+	"github.com/common-workflow-lab/cwl-go/cwl12"
 )
 
 func main() {

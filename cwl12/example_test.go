@@ -7,7 +7,7 @@ import (
 	"log"
 	"path"
 
-	"github.com/hat-im/cwl-go/cwl12"
+	"github.com/common-workflow-lab/cwl-go/cwl12"
 )
 
 var echoTool = []byte(`

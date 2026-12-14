@@ -1,9 +1,9 @@
 # cwl-go
 
-[![test](https://github.com/hat-im/cwl-go/actions/workflows/test.yml/badge.svg)](https://github.com/hat-im/cwl-go/actions/workflows/test.yml)
-[![Coverage Status](https://coveralls.io/repos/github/hat-im/cwl-go/badge.svg?branch=main)](https://coveralls.io/github/hat-im/cwl-go?branch=main)
-[![Go Reference](https://pkg.go.dev/badge/github.com/hat-im/cwl-go.svg)](https://pkg.go.dev/github.com/hat-im/cwl-go)
-[![license](https://badgen.net/github/license/hat-im/cwl-go)](https://github.com/hat-im/cwl-go/blob/main/LICENSE.txt)
+[![test](https://github.com/common-workflow-lab/cwl-go/actions/workflows/test.yml/badge.svg)](https://github.com/common-workflow-lab/cwl-go/actions/workflows/test.yml)
+[![Coverage Status](https://coveralls.io/repos/github/common-workflow-lab/cwl-go/badge.svg?branch=main)](https://coveralls.io/github/common-workflow-lab/cwl-go?branch=main)
+[![Go Reference](https://pkg.go.dev/badge/github.com/common-workflow-lab/cwl-go.svg)](https://pkg.go.dev/github.com/common-workflow-lab/cwl-go)
+[![license](https://badgen.net/github/license/common-workflow-lab/cwl-go)](https://github.com/common-workflow-lab/cwl-go/blob/main/LICENSE.txt)
 
 This project contains Go packages for [CWL](https://www.commonwl.org/) documents.
 [Schema Salad](https://github.com/common-workflow-language/schema_salad) generates them from the CWL schemas.
@@ -19,7 +19,7 @@ The packages do the following:
 This module requires Go 1.23 or later.
 
 ```
-go get github.com/hat-im/cwl-go
+go get github.com/common-workflow-lab/cwl-go
 ```
 
 Each CWL version has its own package: `cwl10`, `cwl11` and `cwl12`.
@@ -206,7 +206,7 @@ go run ./examples/create
 
 ## Documentation
 
-The API documentation is at <https://pkg.go.dev/github.com/hat-im/cwl-go>.
+The API documentation is at <https://pkg.go.dev/github.com/common-workflow-lab/cwl-go>.
 
 ## Limitations
 
